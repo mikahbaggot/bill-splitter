@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
-/* Light theme only: no dark mode by design. */
+/* Dark mode is driven by a `dark` class on <html> (set from the saved
+   choice, or the system setting if there is none). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   color-scheme: light;
+}
+
+:root.dark {
+  color-scheme: dark;
 }
 
 body {
@@ -10,4 +17,9 @@ body {
   color: #1c2321;
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     Helvetica, Arial, sans-serif;
+}
+
+:root.dark body {
+  background: #0f1513;
+  color: #e6ece9;
 }
